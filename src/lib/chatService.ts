@@ -57,11 +57,15 @@ export async function requestAiReply(
   onComplete: (text: string) => void,
   signal?: AbortSignal,
 ): Promise<string> {
+  const { data: sessionData } = await supabase.auth.getSession();
+  const accessToken = sessionData.session?.access_token;
+  if (!accessToken) throw new Error('Please sign in to continue.');
+
   const apiUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-router`;
   const response = await fetch(apiUrl, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+      Authorization: `Bearer ${accessToken}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ messages }),

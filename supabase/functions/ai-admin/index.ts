@@ -105,3 +105,4 @@ Deno.serve(async (req: Request) => {
     return jsonResponse({ ok: false, data: null, error: { code: 'ADMIN_DATA_UNAVAILABLE', message: 'Admin data is temporarily unavailable.' } }, 503);
   }
 });
+

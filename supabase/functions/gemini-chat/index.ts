@@ -27,3 +27,4 @@ Deno.serve(async (req: Request) => {
     return new Response(JSON.stringify(genericFailure), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
   }
 });
+
