@@ -292,6 +292,7 @@ Deno.serve(async (req: Request) => {
 
     const requestId = crypto.randomUUID();
     let lastProvider: ProviderDefinition | null = null;
+    let sawAuthFailure = false;
 
     for (const provider of activeProviders) {
       lastProvider = provider;
@@ -312,11 +313,15 @@ Deno.serve(async (req: Request) => {
         });
       } catch (error) {
         const failure = error instanceof ProviderFailure ? error : new ProviderFailure(provider.id, 'provider_unknown_error');
+        if (failure.code === 'provider_http_401' || failure.code === 'provider_http_403') sawAuthFailure = true;
         await logAttempt(requestId, userId, provider.id, provider.model, 'failure', Date.now() - startedAt, { inputTokens: 0, outputTokens: 0, estimatedCostUsd: 0 }, failure.code);
       }
     }
 
     await logAttempt(requestId, userId, lastProvider?.id ?? 'router', lastProvider?.model ?? 'none', 'failure', 0, { inputTokens: 0, outputTokens: 0, estimatedCostUsd: 0 }, activeProviders.length === 0 ? 'no_provider_configured' : 'all_providers_failed');
+    if (sawAuthFailure) {
+      return jsonResponse({ ok: false, data: null, error: { code: 'PROVIDER_AUTH_FAILED', message: 'No AI provider accepted its API key. An administrator needs to update the provider keys.' } });
+    }
     return jsonResponse({ ok: false, data: null, error: { code: 'AI_UNAVAILABLE', message: genericFailureMessage } });
   } catch {
     return jsonResponse({ ok: false, data: null, error: { code: 'REQUEST_FAILED', message: genericFailureMessage } });
