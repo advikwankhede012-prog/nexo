@@ -1,0 +1,10 @@
+project_id = ""
+
+[functions.gemini-chat]
+verify_jwt = true
+
+[functions.ai-router]
+verify_jwt = true
+
+[functions.ai-admin]
+verify_jwt = true

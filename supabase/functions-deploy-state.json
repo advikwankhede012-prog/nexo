@@ -1,0 +1,17 @@
+{
+  "projectId": "73334858",
+  "functions": {
+    "ai-admin": {
+      "hasChanged": false,
+      "hash": "9c5e3a464bf9bd9f307912ee0c47d30afd893c1c92d66f1a92f0798d887c9963"
+    },
+    "ai-router": {
+      "hasChanged": false,
+      "hash": "77eb52fda998fc3fad688040e265181ccd47bd5ece402f5516ed3be330031424"
+    },
+    "gemini-chat": {
+      "hasChanged": false,
+      "hash": "bc1bf826badf3b9d576b4f99d823435c2cd06bd5383c2f099e004acf03021de2"
+    }
+  }
+}
